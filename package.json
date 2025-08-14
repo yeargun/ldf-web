@@ -1,0 +1,17 @@
+{
+  "name": "lean-document-format-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node build.mjs --dev",
+    "serve": "node build.mjs --serve",
+    "build": "node build.mjs --build"
+  },
+  "devDependencies": {
+    "html-minifier-terser": "^7.2.0",
+    "lightningcss": "^1.25.1",
+    "mime": "^4.0.4"
+  }
+}
+

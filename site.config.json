@@ -1,0 +1,10 @@
+{
+  "siteName": "Lean Document Format",
+  "siteUrl": "https://example.com",
+  "routes": [
+    "/",
+    "/contribute/",
+    "/about-us/"
+  ]
+}
+
