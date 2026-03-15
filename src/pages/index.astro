@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site';
+
+const benefits = [
+  'Simple',
+  'Editable',
+  'Verifiable through signing and content addressing',
+  'Smaller bundles through efficient, deduplicated assets',
+  'More secure through permissioned and auditable packaging',
+  'More accessible through semantic, assistive-tech-first markup',
+  'Web-friendly through native HTML, CSS, and media',
+  'Greener through lighter transfer and longer cache lifetimes',
+  'Developer-friendly through inspectable, testable sources',
+  'Open by default, without vendor lock-in',
+  'Lazy-loading friendly'
+];
+
+const principles = [
+  {
+    title: 'Respect the web',
+    body: 'Documents are HTML documents. Layout uses CSS. Behavior stays progressive and optional.'
+  },
+  {
+    title: 'Structured by default',
+    body: 'Semantic elements, machine-readable metadata, and predictable rendering come first.'
+  },
+  {
+    title: 'Trust and integrity',
+    body: 'Signing, content addressing, and immutable releases should be built in, not bolted on.'
+  },
+  {
+    title: 'Performance',
+    body: 'Streaming, caching, and incremental updates lower latency and the cost of distribution.'
+  },
+  {
+    title: 'Accessibility',
+    body: 'Headings, landmarks, alt text, captions, and keyboard navigation are first-class requirements.'
+  },
+  {
+    title: 'Portability',
+    body: 'Bundles should stay self-contained and deterministic across platforms and toolchains.'
+  }
+];
+
+const comparisons = [
+  'Flow instead of fixed pages',
+  'Accessible semantics instead of visual text blocks',
+  'Content-addressed assets instead of opaque binaries',
+  'Declarative styling instead of embedded viewers',
+  'Diff-friendly sources instead of monolithic files'
+];
+
+const specDraft = [
+  'HTML as the canonical document format',
+  'CSS for layout, print, and themes',
+  'An asset manifest with stable content hashes',
+  'An optional cryptographic signature block',
+  'A self-contained bundle for archival and offline use'
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  url: `${site.url}/`,
+  name: site.name
+};
+---
+
+<BaseLayout
+  title="Lean Document Format (LDF)"
+  description={site.description}
+  path="/"
+  structuredData={structuredData}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-shell">
+        <div>
+          <span class="eyebrow">Open document format for the web</span>
+          <h1>LDF</h1>
+          <h2>
+            <s>A web-native alternative to PDF</s>
+            <span>A document format that actually belongs on the web.</span>
+          </h2>
+          <p class="tagline">
+            Web-friendly, editable, verifiable, smaller, secure, accessible, greener,
+            and far easier for developers to inspect, diff, and ship.
+          </p>
+          <div class="hero-actions">
+            <a href="/pdf-is-bad/" class="button">Read the argument</a>
+            <a href="/contribute/" class="button secondary">Contribute</a>
+          </div>
+        </div>
+        <div class="hero-figure">
+          <img src="/assets/yadabe-the-pdf.png" alt="Illustration comparing LDF against PDF" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="section">
+    <div class="container">
+      <div class="section-shell two-col">
+        <div>
+          <h2>Why</h2>
+          <p>
+            Billions of people still rely on PDF, even though it was built for a
+            paper-shaped world. It is hard to edit, awkward to render, heavy to process,
+            and far too opaque for the modern web.
+          </p>
+        </div>
+        <div>
+          <h3>Why LDF is better</h3>
+          <ul class="bullets">
+            {benefits.map((benefit) => <li>{benefit}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="principles" class="section">
+    <div class="container">
+      <div class="grid">
+        {
+          principles.map((principle) => (
+            <article class="card">
+              <h3>{principle.title}</h3>
+              <p>{principle.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="section">
+    <div class="container">
+      <div class="section-shell two-col">
+        <div>
+          <h2>From PDF and PPTX to LDF</h2>
+          <p>
+            LDF keeps the idea of portable documents while embracing the web’s openness,
+            semantics, and adaptability.
+          </p>
+        </div>
+        <ul class="bullets">
+          {comparisons.map((comparison) => <li>{comparison}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="spec" class="section">
+    <div class="container">
+      <div class="section-shell">
+        <h2>Specification draft</h2>
+        <ol class="steps">
+          {specDraft.map((item) => <li>{item}</li>)}
+        </ol>
+        <div class="cta">
+          <a href="/pdf-is-bad/" class="button">Read the manifesto</a>
+          <a href="/contribute/" class="button secondary">Help shape the spec</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

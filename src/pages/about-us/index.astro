@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../site';
+
+const groups = [
+  {
+    title: 'Maintainers',
+    body: 'Core stewards of the specification, reference tooling, and long-term technical direction.'
+  },
+  {
+    title: 'Advisors',
+    body: 'Accessibility, security, and publishing experts helping the format stay practical and trustworthy.'
+  },
+  {
+    title: 'Community',
+    body: 'Contributors across standards work, academia, design, and engineering who want better documents on the web.'
+  }
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: `${site.url}/about-us/`,
+  name: `Team - ${site.name}`
+};
+---
+
+<BaseLayout
+  title="Team - Lean Document Format"
+  description="People behind the Lean Document Format initiative."
+  path="/about-us/"
+  structuredData={structuredData}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-shell">
+        <span class="eyebrow">About the initiative</span>
+        <h1>Team</h1>
+        <p>The people and values behind the Lean Document Format effort.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        {
+          groups.map((group) => (
+            <article class="card">
+              <h3>{group.title}</h3>
+              <p>{group.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

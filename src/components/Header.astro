@@ -1,0 +1,33 @@
+---
+import { primaryNav } from '../site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">Lean Document Format</a>
+    <nav class="nav" aria-label="Primary">
+      {
+        primaryNav.map((item) => {
+          const isExactPageLink =
+            !item.href.includes('#') && item.href === currentPath;
+
+          return (
+            <a
+              href={item.href}
+              class:list={{ active: isExactPageLink }}
+              aria-current={isExactPageLink ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>

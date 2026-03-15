@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../site';
+
+const waysToHelp = [
+  'Discuss proposals and file issues',
+  'Help shape the specification and reference implementations',
+  'Document, test, benchmark, and explain the format clearly'
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: `${site.url}/contribute/`,
+  name: `Contribute - ${site.name}`
+};
+---
+
+<BaseLayout
+  title="Contribute - Lean Document Format"
+  description="Help design and build a web-native alternative to PDF."
+  path="/contribute/"
+  structuredData={structuredData}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-shell">
+        <span class="eyebrow">Join the work</span>
+        <h1>Contribute</h1>
+        <p>Help make documents truly web-native.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-shell">
+        <h2>How to get involved</h2>
+        <ol class="steps">
+          {waysToHelp.map((item) => <li>{item}</li>)}
+        </ol>
+        <div class="cta">
+          <a href="https://github.com/yeargun/ldf-web/issues" class="button">Open an issue</a>
+          <a href="/pdf-is-bad/" class="button secondary">Read the current case</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

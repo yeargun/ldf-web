@@ -3,15 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
-    "dev": "node build.mjs --dev",
-    "serve": "node build.mjs --serve",
-    "build": "node build.mjs --build"
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "serve": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
   },
   "devDependencies": {
-    "html-minifier-terser": "^7.2.0",
-    "lightningcss": "^1.25.1",
-    "mime": "^4.0.4"
+    "astro": "^5.18.1"
   }
 }
-

@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../site';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Why PDF is bad for the web',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `${site.url}/pdf-is-bad/`
+  },
+  author: {
+    '@type': 'Person',
+    name: 'yeargun'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: site.name
+  },
+  description: 'PDF is opaque, heavy, and unsemantic. LDF is a web-native alternative.'
+};
+---
+
+<BaseLayout
+  title="Why PDF is bad - Lean Document Format"
+  description="Why PDF is bad for the web and why Lean Document Format is a web-native alternative."
+  path="/pdf-is-bad/"
+  type="article"
+  structuredData={structuredData}
+>
+  <section class="article">
+    <div class="container">
+      <article class="article-shell">
+        <span class="eyebrow">Essay</span>
+        <h1>Why PDF is bad for the web</h1>
+        <p class="lead">
+          If the web got to start over, PDF would feel like a relic from a paper-first
+          era, not the default document experience we still inherit today.
+        </p>
+        <p>
+          PDF prioritizes fixed pixels over meaning. It locks content inside a canvas
+          where text becomes painting instructions. That makes it heavier to transfer,
+          harder to index, brittle to adapt, and hostile to accessibility and reuse.
+        </p>
+        <p>
+          It is illogical for the web. Documents should flow, link, and adapt. They
+          should be readable by machines and humans, not trapped in a viewer pretending
+          every screen is a sheet of paper.
+        </p>
+        <p>
+          It is weirdly complex. The format sprawls across decades of features and
+          extensions stitched together for printers, plug-ins, and proprietary workflows.
+          Most documents use a sliver of that capability while carrying the baggage of the rest.
+        </p>
+        <p>
+          It is unnecessary for most modern use cases. HTML and CSS already express
+          structure, layout, and print styles. Signatures, versioning, and packaging can
+          be layered on top without sacrificing semantics.
+        </p>
+        <p>
+          Popularity is not a virtue. Ubiquity persists by momentum, not merit. The web
+          deserves documents that are accessible, linkable, and trustworthy by design.
+        </p>
+
+        <h2>A web-native alternative</h2>
+        <p>
+          LDF respects HTML. Content is semantic, accessible, and easy to search. Layout
+          is CSS, responsive and printable. Assets are content-addressed. Releases can be
+          signed and archived. It is inspectable, testable, and friendly to version control.
+        </p>
+
+        <div class="author">
+          <div class="avatar">
+            <img
+              alt="yeargun avatar"
+              src="/assets/yeargun-avatar.svg"
+              width="44"
+              height="44"
+            />
+          </div>
+          <div>
+            <div><strong>yeargun</strong></div>
+            <div class="tagline">Author</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

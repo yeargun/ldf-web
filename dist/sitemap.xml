@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://example.com/</loc>
+    <loc>https://leandocumentformat.org/</loc>
   </url>
   <url>
-    <loc>https://example.com/contribute/</loc>
+    <loc>https://leandocumentformat.org/about-us/</loc>
   </url>
   <url>
-    <loc>https://example.com/about-us/</loc>
+    <loc>https://leandocumentformat.org/contribute/</loc>
+  </url>
+  <url>
+    <loc>https://leandocumentformat.org/pdf-is-bad/</loc>
   </url>
 </urlset>
