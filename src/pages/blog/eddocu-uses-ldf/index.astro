@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import styles from '../../article.module.scss';
+import { site } from '../../../site';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Why Eddocu is building on LDF',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `${site.url}/blog/eddocu-uses-ldf/`
+  },
+  author: {
+    '@type': 'Person',
+    name: 'yeargun'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: site.name
+  },
+  description:
+    'A product case for using Lean Document Format as the native layer for import, editing, AI generation, and export.'
+};
+---
+
+<BaseLayout
+  title="Why Eddocu is building on LDF - Lean Document Format"
+  description="A product case for using Lean Document Format as the native layer for import, editing, AI generation, and export."
+  path="/blog/eddocu-uses-ldf/"
+  type="article"
+  structuredData={structuredData}
+>
+  <section class={styles.section}>
+    <div class={styles.container}>
+      <article class={styles.article}>
+        <span class={styles.eyebrow}>Product story</span>
+        <h1 class={styles.title}>Why Eddocu is building on LDF</h1>
+        <p class={styles.lead}>
+          Eddocu wants one document engine for importing legacy files, editing them
+          precisely, generating new content with AI, presenting it, sharing it, and exporting it again.
+        </p>
+        <div class={styles.body}>
+          <p>
+            Legacy formats are good at surviving distribution, but weak as native surfaces
+            for modern software. They make structure harder to inspect, AI output harder to control,
+            and collaboration harder to keep precise.
+          </p>
+          <p>
+            LDF is the answer to that pressure. It keeps documents compact and portable,
+            but also makes them structured, semantic, editable, and web-native from the start.
+          </p>
+          <p>
+            That matters for Eddocu because the product needs more than viewing. It needs
+            import fidelity, intelligent editing, reusable styles, mobile readiness,
+            collaborative workflows, and export paths back into the formats users already know.
+          </p>
+          <p>
+            In other words, the app is one proof that the format is necessary. The landing page
+            is about LDF itself. This post is about the product environment that makes that format useful.
+          </p>
+
+          <h2>What LDF gives the product</h2>
+          <p>
+            A compact source document, a more AI-native structure, cleaner global styling,
+            easier transform pipelines, and a document model that is much closer to how the web already works.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

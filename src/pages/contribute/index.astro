@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../site';
+import styles from '../../styles/content-page.module.scss';
 
 const waysToHelp = [
-  'Discuss proposals and file issues',
-  'Help shape the specification and reference implementations',
-  'Document, test, benchmark, and explain the format clearly'
+  'Discuss the format in public and file issues in the GitHub repo',
+  'Stress-test import and export flows for PDF, PPTX, DOCX, and mixed media',
+  'Help benchmark compactness, editing behavior, accessibility, and portability'
 ];
 
 const structuredData = {
@@ -22,26 +23,43 @@ const structuredData = {
   path="/contribute/"
   structuredData={structuredData}
 >
-  <section class="page-hero">
-    <div class="container">
-      <div class="page-hero-shell">
-        <span class="eyebrow">Join the work</span>
-        <h1>Contribute</h1>
-        <p>Help make documents truly web-native.</p>
+  <section class={styles.section}>
+    <div class={styles.container}>
+      <div class={styles.hero}>
+        <span class={styles.eyebrow}>Contribute</span>
+        <h1 class={styles.title}>Help build the format that document products actually need.</h1>
+        <p class={styles.lead}>
+          If you care about compactness, editing, import/export fidelity, collaboration,
+          or AI-native document generation, you are in the right place.
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-shell">
+  <section class={styles.section}>
+    <div class={styles.container}>
+      <div class={styles.panel}>
         <h2>How to get involved</h2>
-        <ol class="steps">
+        <ol class={styles.list}>
           {waysToHelp.map((item) => <li>{item}</li>)}
         </ol>
-        <div class="cta">
-          <a href="https://github.com/yeargun/ldf-web/issues" class="button">Open an issue</a>
-          <a href="/pdf-is-bad/" class="button secondary">Read the current case</a>
+        <div class={styles.actions}>
+          <a
+            href="https://github.com/yeargun/ldf-web"
+            class={styles.primaryButton}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open GitHub
+          </a>
+          <a
+            href="https://github.com/yeargun/ldf-web/issues"
+            class={styles.secondaryButton}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open an issue
+          </a>
         </div>
       </div>
     </div>

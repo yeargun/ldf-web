@@ -1,0 +1,36 @@
+---
+import BlogCard from '../../components/BlogCard.astro';
+import { blogPosts } from '../../data/blog';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import styles from '../../styles/content-page.module.scss';
+import { site } from '../../site';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  url: `${site.url}/blog/`,
+  name: `Blog - ${site.name}`
+};
+---
+
+<BaseLayout
+  title="Blog - Lean Document Format"
+  description="Notes, essays, and product stories around Lean Document Format."
+  path="/blog/"
+  structuredData={structuredData}
+>
+  <section class={styles.section}>
+    <div class={styles.container}>
+      <div class={styles.hero}>
+        <span class={styles.eyebrow}>Blog</span>
+        <h1 class={styles.title}>Notes from the format frontier.</h1>
+        <p class={styles.lead}>
+          Static posts, Astro-rendered, focused on how LDF behaves in practice and why it exists.
+        </p>
+      </div>
+      <div class={styles.grid}>
+        {blogPosts.map((post) => <BlogCard post={post} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

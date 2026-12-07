@@ -1,5 +1,6 @@
 ---
 import { primaryNav } from '../site';
+import styles from './Header.module.scss';
 
 interface Props {
   currentPath: string;
@@ -8,10 +9,16 @@ interface Props {
 const { currentPath } = Astro.props;
 ---
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="/">Lean Document Format</a>
-    <nav class="nav" aria-label="Primary">
+<header class={styles.header}>
+  <div class={styles.inner}>
+    <a class={styles.brand} href="/">
+      <span class={styles.badge}>L</span>
+      <span class={styles.brandMeta}>
+        <span class={styles.brandTitle}>Lean Document Format</span>
+        <span class={styles.brandTag}>Compact documents for the web era</span>
+      </span>
+    </a>
+    <nav class={styles.nav} aria-label="Primary">
       {
         primaryNav.map((item) => {
           const isExactPageLink =
@@ -20,8 +27,10 @@ const { currentPath } = Astro.props;
           return (
             <a
               href={item.href}
-              class:list={{ active: isExactPageLink }}
+              class:list={{ [styles.link]: true, [styles.active]: isExactPageLink }}
               aria-current={isExactPageLink ? 'page' : undefined}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noreferrer' : undefined}
             >
               {item.label}
             </a>

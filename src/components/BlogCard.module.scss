@@ -1,0 +1,42 @@
+@use '../styles/tokens' as *;
+
+.card {
+  @include card;
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.35rem;
+}
+
+.eyebrow {
+  @include eyebrow;
+  width: fit-content;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.15;
+}
+
+.description {
+  margin: 0;
+  color: $muted;
+}
+
+.meta {
+  color: $muted;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.link {
+  color: $accent-strong;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  .card {
+    padding: 1.2rem;
+  }
+}

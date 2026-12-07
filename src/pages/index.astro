@@ -1,62 +1,75 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../site';
+import styles from './index.module.scss';
 
-const benefits = [
-  'Simple',
-  'Editable',
-  'Verifiable through signing and content addressing',
-  'Smaller bundles through efficient, deduplicated assets',
-  'More secure through permissioned and auditable packaging',
-  'More accessible through semantic, assistive-tech-first markup',
-  'Web-friendly through native HTML, CSS, and media',
-  'Greener through lighter transfer and longer cache lifetimes',
-  'Developer-friendly through inspectable, testable sources',
-  'Open by default, without vendor lock-in',
-  'Lazy-loading friendly'
+const proofs = [
+  'AI-native',
+  'Compact by default',
+  'Import-ready',
+  'Export-friendly',
+  'Mobile-ready'
 ];
 
-const principles = [
+const capabilities = [
   {
-    title: 'Respect the web',
-    body: 'Documents are HTML documents. Layout uses CSS. Behavior stays progressive and optional.'
+    title: 'Import anything',
+    body: 'Bring in PDF, DOCX, PPTX, images, and more while preserving a path to a cleaner native document model.'
   },
   {
-    title: 'Structured by default',
-    body: 'Semantic elements, machine-readable metadata, and predictable rendering come first.'
+    title: 'Edit with precision',
+    body: 'LDF is made for real editing, not screenshots in a viewer. Structure, layout, and assets stay available to software.'
   },
   {
-    title: 'Trust and integrity',
-    body: 'Signing, content addressing, and immutable releases should be built in, not bolted on.'
+    title: 'AI-native generation',
+    body: 'The document model is structured enough for generation, rewriting, analysis, and transformation without guessing at pixels.'
   },
   {
-    title: 'Performance',
-    body: 'Streaming, caching, and incremental updates lower latency and the cost of distribution.'
+    title: 'Present and publish',
+    body: 'One format can move from editable draft to presentation, public page, or durable exported file without a separate universe.'
   },
   {
-    title: 'Accessibility',
-    body: 'Headings, landmarks, alt text, captions, and keyboard navigation are first-class requirements.'
+    title: 'Export what people already use',
+    body: 'LDF is not a trapdoor. It is designed to move cleanly back into PDF, PPTX, DOCX, and other practical outputs.'
   },
   {
-    title: 'Portability',
-    body: 'Bundles should stay self-contained and deterministic across platforms and toolchains.'
+    title: 'Native to the web',
+    body: 'Web-native documents are naturally mobile-ready, collaborative, accessible, and much easier to evolve over time.'
   }
 ];
 
-const comparisons = [
-  'Flow instead of fixed pages',
-  'Accessible semantics instead of visual text blocks',
-  'Content-addressed assets instead of opaque binaries',
-  'Declarative styling instead of embedded viewers',
-  'Diff-friendly sources instead of monolithic files'
+const formatAdvantages = [
+  {
+    title: 'Compact by design',
+    body: 'LDF is built to be the most compact document format we know how to make without giving up readability.'
+  },
+  {
+    title: 'Structured and semantic',
+    body: 'Documents stay machine-readable, accessible, and easy to diff because they are built on web primitives.'
+  },
+  {
+    title: 'Version-control native',
+    body: 'Teams can inspect, review, branch, sign, and ship documents with the same discipline they use for code.'
+  },
+  {
+    title: 'Secure and portable',
+    body: 'Content-addressed assets, signing, and deterministic packaging make trust easier to reason about.'
+  },
+  {
+    title: 'AI-friendly surface area',
+    body: 'When the document is structured instead of opaque, AI can generate, edit, summarize, and transform it far more reliably.'
+  },
+  {
+    title: 'Built for modern document software',
+    body: 'LDF is designed around the actual needs of modern editing, automation, accessibility, and export pipelines.'
+  }
 ];
 
-const specDraft = [
-  'HTML as the canonical document format',
-  'CSS for layout, print, and themes',
-  'An asset manifest with stable content hashes',
-  'An optional cryptographic signature block',
-  'A self-contained bundle for archival and offline use'
+const shippingNow = [
+  'A format-first story, not a viewer-first story',
+  'An open GitHub repo for the format and the site',
+  'A clear bridge from existing office files into web-native documents',
+  'A foundation for precise editing, collaboration, AI workflows, and export'
 ];
 
 const structuredData = {
@@ -73,95 +86,166 @@ const structuredData = {
   path="/"
   structuredData={structuredData}
 >
-  <section class="hero">
-    <div class="container">
-      <div class="hero-shell">
+  <section class={styles.section}>
+    <div class={styles.container}>
+      <div class={styles.hero}>
         <div>
-          <span class="eyebrow">Open document format for the web</span>
-          <h1>LDF</h1>
-          <h2>
-            <s>A web-native alternative to PDF</s>
-            <span>A document format that actually belongs on the web.</span>
-          </h2>
-          <p class="tagline">
-            Web-friendly, editable, verifiable, smaller, secure, accessible, greener,
-            and far easier for developers to inspect, diff, and ship.
+          <span class={styles.eyebrow}>Format-first</span>
+          <h1 class={styles.headline}>The most compact AI-native document format for the web.</h1>
+          <p class={styles.subhead}>
+            Lean Document Format is built for editable, semantic, portable documents.
+            It is compact by default, native to web primitives, and far more usable by AI
+            systems than opaque legacy files.
           </p>
-          <div class="hero-actions">
-            <a href="/pdf-is-bad/" class="button">Read the argument</a>
-            <a href="/contribute/" class="button secondary">Contribute</a>
+          <div class={styles.actions}>
+            <a href="/pdf-is-bad/" class={styles.primaryButton}>Read the manifesto</a>
+            <a href={site.githubUrl} class={styles.secondaryButton} target="_blank" rel="noreferrer">
+              View GitHub
+            </a>
+            <a href="/contribute/" class={styles.ghostButton}>Contribute</a>
+          </div>
+          <div class={styles.proofs}>
+            {proofs.map((proof) => <span class={styles.proof}>{proof}</span>)}
           </div>
         </div>
-        <div class="hero-figure">
-          <img src="/assets/yadabe-the-pdf.png" alt="Illustration comparing LDF against PDF" />
+        <div class={styles.visual}>
+          <div class={styles.visualCard}>
+            <p class={styles.visualTitle}>What the format supports</p>
+            <div class={styles.visualGrid}>
+              <div class={styles.tile}>
+                <span class={styles.tileLabel}>Input</span>
+                <span class={styles.tileValue}>PDF / PPTX / DOCX</span>
+              </div>
+              <div class={styles.tile}>
+                <span class={styles.tileLabel}>Model</span>
+                <span class={styles.tileValue}>Semantic and editable</span>
+              </div>
+              <div class={styles.tile}>
+                <span class={styles.tileLabel}>AI</span>
+                <span class={styles.tileValue}>Generation and transform</span>
+              </div>
+              <div class={styles.tile}>
+                <span class={styles.tileLabel}>Export</span>
+                <span class={styles.tileValue}>Portable outputs</span>
+              </div>
+            </div>
+          </div>
+          <div class={styles.visualCard}>
+            <p class={styles.visualTitle}>Why legacy files break down</p>
+            <div class={styles.figure}>
+              <img src="/assets/yadabe-the-pdf.png" alt="Illustration comparing LDF against PDF" />
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="why" class="section">
-    <div class="container">
-      <div class="section-shell two-col">
-        <div>
-          <h2>Why</h2>
-          <p>
-            Billions of people still rely on PDF, even though it was built for a
-            paper-shaped world. It is hard to edit, awkward to render, heavy to process,
-            and far too opaque for the modern web.
+  <section id="why" class={styles.section}>
+    <div class={styles.container}>
+      <div class={styles.split}>
+        <div class={styles.panel}>
+          <div class={styles.sectionHeader}>
+            <span class={styles.sectionKicker}>Why now</span>
+            <h2 class={styles.sectionTitle}>PDF won distribution. It never won editing.</h2>
+            <p class={styles.sectionBody}>
+              The web still treats documents like frozen screenshots. That breaks
+              collaboration, search, accessibility, AI workflows, and precise editing.
+              LDF exists because the underlying format has to become usable again.
+            </p>
+          </div>
+        </div>
+        <div class={styles.panel}>
+          <p class={styles.quote}>
+            “A document format should be compact, editable, semantic, portable,
+            and understandable by both people and machines.”
+          </p>
+          <p class={styles.quoteBody}>
+            That is the bar LDF is trying to clear. Not a better viewer. A better file.
           </p>
         </div>
-        <div>
-          <h3>Why LDF is better</h3>
-          <ul class="bullets">
-            {benefits.map((benefit) => <li>{benefit}</li>)}
-          </ul>
-        </div>
       </div>
     </div>
   </section>
 
-  <section id="principles" class="section">
-    <div class="container">
-      <div class="grid">
+  <section id="capabilities" class={styles.section}>
+    <div class={styles.container}>
+      <div class={styles.stack}>
+        <div class={styles.sectionHeader}>
+          <span class={styles.sectionKicker}>Capabilities</span>
+          <h2 class={styles.sectionTitle}>What LDF unlocks for products and teams.</h2>
+          <p class={styles.sectionBody}>
+            The pitch is simple: keep documents editable, structured, and portable while
+            staying practical about the formats the world already uses.
+          </p>
+        </div>
+        <div class={styles.capabilityGrid}>
         {
-          principles.map((principle) => (
-            <article class="card">
-              <h3>{principle.title}</h3>
-              <p>{principle.body}</p>
+          capabilities.map((capability) => (
+            <article class={styles.card}>
+              <h3 class={styles.cardTitle}>{capability.title}</h3>
+              <p class={styles.cardBody}>{capability.body}</p>
             </article>
           ))
         }
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="compare" class="section">
-    <div class="container">
-      <div class="section-shell two-col">
-        <div>
-          <h2>From PDF and PPTX to LDF</h2>
-          <p>
-            LDF keeps the idea of portable documents while embracing the web’s openness,
-            semantics, and adaptability.
+  <section id="format" class={styles.section}>
+    <div class={styles.container}>
+      <div class={styles.stack}>
+        <div class={styles.sectionHeader}>
+          <span class={styles.sectionKicker}>Format advantage</span>
+          <h2 class={styles.sectionTitle}>Why the format itself matters.</h2>
+          <p class={styles.sectionBody}>
+            A better editor is not enough. If the underlying format stays bulky, opaque,
+            and page-bound, every product built on top of it inherits that ceiling.
           </p>
         </div>
-        <ul class="bullets">
-          {comparisons.map((comparison) => <li>{comparison}</li>)}
-        </ul>
+        <div class={styles.formatGrid}>
+          {
+            formatAdvantages.map((item) => (
+              <article class={styles.card}>
+                <h3 class={styles.cardTitle}>{item.title}</h3>
+                <p class={styles.cardBody}>{item.body}</p>
+              </article>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="spec" class="section">
-    <div class="container">
-      <div class="section-shell">
-        <h2>Specification draft</h2>
-        <ol class="steps">
-          {specDraft.map((item) => <li>{item}</li>)}
-        </ol>
-        <div class="cta">
-          <a href="/pdf-is-bad/" class="button">Read the manifesto</a>
-          <a href="/contribute/" class="button secondary">Help shape the spec</a>
+  <section class={styles.section}>
+    <div class={styles.container}>
+      <div class={styles.split}>
+        <div class={styles.panel}>
+          <div class={styles.sectionHeader}>
+            <span class={styles.sectionKicker}>Built in public</span>
+            <h2 class={styles.sectionTitle}>Open repo. Clear thesis. Zero hand-waving.</h2>
+            <p class={styles.sectionBody}>
+              The format site and spec live in public on
+              {' '}
+              <a class={styles.inlineLink} href={site.githubUrl} target="_blank" rel="noreferrer">
+                GitHub
+              </a>.
+              {' '}
+              This is a working thesis for how modern documents should behave.
+            </p>
+          </div>
+        </div>
+        <div class={styles.panel}>
+          <ul class={styles.checkList}>
+            {shippingNow.map((item) => <li>{item}</li>)}
+          </ul>
+          <div class={styles.actions}>
+            <a href={site.githubUrl} class={styles.primaryButton} target="_blank" rel="noreferrer">
+              Open the repo
+            </a>
+            <a href="/contribute/" class={styles.ghostButton}>Shape the format</a>
+          </div>
         </div>
       </div>
     </div>

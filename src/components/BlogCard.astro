@@ -1,0 +1,23 @@
+---
+import styles from './BlogCard.module.scss';
+
+interface Props {
+  post: {
+    slug: string;
+    title: string;
+    description: string;
+    date: string;
+    eyebrow: string;
+  };
+}
+
+const { post } = Astro.props;
+---
+
+<article class={styles.card}>
+  <span class={styles.eyebrow}>{post.eyebrow}</span>
+  <div class={styles.meta}>{post.date}</div>
+  <h2 class={styles.title}>{post.title}</h2>
+  <p class={styles.description}>{post.description}</p>
+  <a class={styles.link} href={`/blog/${post.slug}/`}>Read post</a>
+</article>

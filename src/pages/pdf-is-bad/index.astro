@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../site';
+import styles from '../article.module.scss';
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -29,49 +30,59 @@ const structuredData = {
   type="article"
   structuredData={structuredData}
 >
-  <section class="article">
-    <div class="container">
-      <article class="article-shell">
-        <span class="eyebrow">Essay</span>
-        <h1>Why PDF is bad for the web</h1>
-        <p class="lead">
+  <section class={styles.section}>
+    <div class={styles.container}>
+      <article class={styles.article}>
+        <span class={styles.eyebrow}>Essay</span>
+        <h1 class={styles.title}>Why PDF is bad for the web</h1>
+        <p class={styles.lead}>
           If the web got to start over, PDF would feel like a relic from a paper-first
           era, not the default document experience we still inherit today.
         </p>
-        <p>
-          PDF prioritizes fixed pixels over meaning. It locks content inside a canvas
-          where text becomes painting instructions. That makes it heavier to transfer,
-          harder to index, brittle to adapt, and hostile to accessibility and reuse.
-        </p>
-        <p>
-          It is illogical for the web. Documents should flow, link, and adapt. They
-          should be readable by machines and humans, not trapped in a viewer pretending
-          every screen is a sheet of paper.
-        </p>
-        <p>
-          It is weirdly complex. The format sprawls across decades of features and
-          extensions stitched together for printers, plug-ins, and proprietary workflows.
-          Most documents use a sliver of that capability while carrying the baggage of the rest.
-        </p>
-        <p>
-          It is unnecessary for most modern use cases. HTML and CSS already express
-          structure, layout, and print styles. Signatures, versioning, and packaging can
-          be layered on top without sacrificing semantics.
-        </p>
-        <p>
-          Popularity is not a virtue. Ubiquity persists by momentum, not merit. The web
-          deserves documents that are accessible, linkable, and trustworthy by design.
-        </p>
+        <div class={styles.body}>
+          <p>
+            PDF prioritizes fixed pixels over meaning. It locks content inside a canvas
+            where text becomes painting instructions. That makes it heavier to transfer,
+            harder to index, brittle to adapt, and hostile to accessibility and reuse.
+          </p>
+          <p>
+            It is illogical for the web. Documents should flow, link, and adapt. They
+            should be readable by machines and humans, not trapped in a viewer pretending
+            every screen is a sheet of paper.
+          </p>
+          <p>
+            It is also a bad substrate for modern product behavior. Real-time editing,
+            AI-assisted generation, mobile collaboration, and structured export all get
+            harder when the source document is fundamentally opaque.
+          </p>
+          <p>
+            That is why LDF exists. It treats HTML, CSS, structure, and assets as first-class
+            citizens. It keeps the portability people want from documents while making the
+            file itself dramatically more useful to software.
+          </p>
 
-        <h2>A web-native alternative</h2>
-        <p>
-          LDF respects HTML. Content is semantic, accessible, and easy to search. Layout
-          is CSS, responsive and printable. Assets are content-addressed. Releases can be
-          signed and archived. It is inspectable, testable, and friendly to version control.
-        </p>
+          <h2>A web-native alternative</h2>
+          <p>
+            LDF is built for products like Eddocu that need to import legacy formats,
+            make them editable, let teams collaborate, and export again without collapsing
+            into screenshots and hacks. It is compact, semantic, inspectable, and friendlier
+            to version control than the formats it replaces.
+          </p>
+        </div>
 
-        <div class="author">
-          <div class="avatar">
+        <div class={styles.note}>
+          <p class={styles.noteTitle}>Read the repo</p>
+          <p class={styles.noteCopy}>
+            The format and site are being built in public at
+            {' '}
+            <a class={styles.noteLink} href={site.githubUrl} target="_blank" rel="noreferrer">
+              github.com/yeargun/ldf-web
+            </a>.
+          </p>
+        </div>
+
+        <div class={styles.author}>
+          <div class={styles.avatar}>
             <img
               alt="yeargun avatar"
               src="/assets/yeargun-avatar.svg"
@@ -79,9 +90,9 @@ const structuredData = {
               height="44"
             />
           </div>
-          <div>
+          <div class={styles.authorMeta}>
             <div><strong>yeargun</strong></div>
-            <div class="tagline">Author</div>
+            <div class={styles.authorRole}>Author</div>
           </div>
         </div>
       </article>

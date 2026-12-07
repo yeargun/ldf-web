@@ -1,0 +1,74 @@
+$bg: #f5f7fb;
+$bg-strong: #eef2f8;
+$surface: #fdfefe;
+$surface-muted: #f3f6fb;
+$surface-strong: #ffffff;
+$text: #0f1728;
+$muted: #5f6b84;
+$line: #d9e0ec;
+$line-strong: #c8d2e3;
+$accent: #315efb;
+$accent-strong: #2149d8;
+$accent-soft: #edf2ff;
+$accent-contrast: #f8fbff;
+$shadow: 0 30px 90px rgba(15, 23, 40, 0.08);
+$shadow-soft: 0 14px 40px rgba(15, 23, 40, 0.05);
+$radius-xl: 32px;
+$radius-lg: 24px;
+$radius-md: 18px;
+$radius-sm: 14px;
+$max-width: 1140px;
+$font-body: 'Inter Variable', 'Inter', 'Segoe UI', sans-serif;
+$font-title: 'Newsreader', 'Iowan Old Style', 'Times New Roman', serif;
+
+@mixin container {
+  width: min(calc(100% - 2rem), $max-width);
+  margin: 0 auto;
+}
+
+@mixin panel {
+  border: 1px solid $line;
+  border-radius: $radius-xl;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 255, 0.92));
+  box-shadow: $shadow;
+}
+
+@mixin card {
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: $shadow-soft;
+}
+
+@mixin eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid $line;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: $muted;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.92rem 1.18rem;
+  border-radius: 999px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}

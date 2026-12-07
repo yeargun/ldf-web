@@ -1,9 +1,9 @@
-import { routes, site } from '../site';
+import { blogRoutes, routes, site } from '../site';
 
 export const prerender = true;
 
 export function GET() {
-  const urls = routes
+  const urls = [...routes, ...blogRoutes]
     .map((route) => `  <url>\n    <loc>${site.url}${route}</loc>\n  </url>`)
     .join('\n');
 

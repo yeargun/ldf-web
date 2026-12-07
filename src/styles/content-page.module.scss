@@ -1,0 +1,134 @@
+@use './tokens' as *;
+
+.section {
+  padding: 4.6rem 0 0;
+}
+
+.container {
+  @include container;
+}
+
+.hero {
+  @include panel;
+  display: grid;
+  gap: 1rem;
+  padding: 1.9rem;
+}
+
+.eyebrow {
+  @include eyebrow;
+}
+
+.title {
+  margin: 0;
+  font-family: $font-title;
+  font-size: clamp(2.7rem, 7vw, 4.3rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  max-width: 48rem;
+  color: $muted;
+  font-family: $font-body;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.card {
+  @include card;
+  padding: 1.35rem;
+}
+
+.cardTitle {
+  margin: 0 0 0.55rem;
+  font-family: $font-title;
+  font-size: 1.02rem;
+  line-height: 1.1;
+}
+
+.cardBody {
+  margin: 0;
+  color: $muted;
+  font-family: $font-body;
+}
+
+.panel {
+  @include panel;
+  margin-top: 1.4rem;
+  padding: 1.6rem;
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.list li + li {
+  margin-top: 0.6rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+
+.primaryButton,
+.secondaryButton {
+  @include button-base;
+}
+
+.primaryButton {
+  background: $text;
+  color: $surface-strong;
+}
+
+.secondaryButton {
+  border: 1px solid $line-strong;
+  background: $surface;
+  color: $text;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding-top: 3.25rem;
+  }
+
+  .hero,
+  .panel,
+  .card {
+    padding: 1.25rem;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: min(calc(100% - 1rem), $max-width);
+  }
+}

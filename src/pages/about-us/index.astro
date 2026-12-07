@@ -1,19 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../site';
+import styles from '../../styles/content-page.module.scss';
 
 const groups = [
   {
-    title: 'Maintainers',
-    body: 'Core stewards of the specification, reference tooling, and long-term technical direction.'
+    title: 'Product pressure first',
+    body: 'LDF is being shaped by what a modern document product actually needs to import, edit, present, share, and export.'
   },
   {
-    title: 'Advisors',
-    body: 'Accessibility, security, and publishing experts helping the format stay practical and trustworthy.'
+    title: 'Open format discipline',
+    body: 'The format is public, inspectable, and designed to be debated in the open instead of hidden behind vendors and viewers.'
   },
   {
-    title: 'Community',
-    body: 'Contributors across standards work, academia, design, and engineering who want better documents on the web.'
+    title: 'Serious about the web',
+    body: 'Accessibility, portability, collaboration, and compactness are baseline requirements, not nice-to-have extras.'
   }
 ];
 
@@ -31,27 +32,48 @@ const structuredData = {
   path="/about-us/"
   structuredData={structuredData}
 >
-  <section class="page-hero">
-    <div class="container">
-      <div class="page-hero-shell">
-        <span class="eyebrow">About the initiative</span>
-        <h1>Team</h1>
-        <p>The people and values behind the Lean Document Format effort.</p>
+  <section class={styles.section}>
+    <div class={styles.container}>
+      <div class={styles.hero}>
+        <span class={styles.eyebrow}>About</span>
+        <h1 class={styles.title}>A startup-minded effort to rebuild documents for the web.</h1>
+        <p class={styles.lead}>
+          Lean Document Format is a format effort focused on compactness, editability,
+          portability, and AI-native document behavior.
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="grid">
+  <section class={styles.section}>
+    <div class={styles.container}>
+      <div class={styles.grid}>
         {
           groups.map((group) => (
-            <article class="card">
-              <h3>{group.title}</h3>
-              <p>{group.body}</p>
+            <article class={styles.card}>
+              <h3 class={styles.cardTitle}>{group.title}</h3>
+              <p class={styles.cardBody}>{group.body}</p>
             </article>
           ))
         }
+      </div>
+      <div class={styles.panel}>
+        <h2>What the project is trying to prove</h2>
+        <p>
+          Documents should not have to choose between compact distribution and real
+          software ergonomics. LDF is an attempt to keep both.
+        </p>
+        <div class={styles.actions}>
+          <a
+            class={styles.primaryButton}
+            href={site.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            View GitHub
+          </a>
+          <a class={styles.secondaryButton} href="/contribute/">Contribute</a>
+        </div>
       </div>
     </div>
   </section>

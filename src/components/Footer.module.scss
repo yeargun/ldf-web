@@ -1,0 +1,74 @@
+@use '../styles/tokens' as *;
+
+.footer {
+  padding: 1rem 0 3rem;
+}
+
+.wrap {
+  @include container;
+  @include panel;
+  display: grid;
+  gap: 1.4rem;
+  padding: 1.6rem;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  max-width: 34rem;
+}
+
+.title {
+  margin: 0 0 0.3rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.copy {
+  margin: 0;
+  color: $muted;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.link {
+  color: $muted;
+  font-weight: 650;
+  text-decoration: none;
+
+  &:hover {
+    color: $accent-strong;
+  }
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid $line;
+  color: $muted;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 860px) {
+  .top,
+  .bottom {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    padding: 1.2rem;
+  }
+}

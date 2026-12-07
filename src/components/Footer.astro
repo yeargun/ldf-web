@@ -1,12 +1,28 @@
 ---
+import { site } from '../site';
 const year = new Date().getFullYear();
+import styles from './Footer.module.scss';
 ---
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="foot">
-      <span>LDF</span>
-      <span>&copy; {year}</span>
+<footer class={styles.footer}>
+  <div class={styles.wrap}>
+    <div class={styles.top}>
+      <div class={styles.brand}>
+        <p class={styles.title}>Lean Document Format</p>
+        <p class={styles.copy}>
+          A compact, AI-native, web-native document format for documents that should stay editable.
+        </p>
+      </div>
+      <div class={styles.links}>
+        <a class={styles.link} href={site.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+        <a class={styles.link} href="/pdf-is-bad/">Manifesto</a>
+        <a class={styles.link} href="/contribute/">Contribute</a>
+        <a class={styles.link} href="/about-us/">Team</a>
+      </div>
+    </div>
+    <div class={styles.bottom}>
+      <span>&copy; {year} LDF</span>
+      <span>Compact. Semantic. Portable. AI-native.</span>
     </div>
   </div>
 </footer>

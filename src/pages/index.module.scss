@@ -1,0 +1,341 @@
+@use 'sass:color';
+@use '../styles/tokens' as *;
+
+.section {
+  padding: 4.5rem 0 0;
+}
+
+.container {
+  @include container;
+}
+
+.hero {
+  @include panel;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 1.6rem;
+  padding: 2.15rem;
+  overflow: hidden;
+}
+
+.hero > * {
+  min-width: 0;
+}
+
+.eyebrow {
+  @include eyebrow;
+}
+
+.headline {
+  margin: 1rem 0 0.85rem;
+  max-width: 12ch;
+  font-family: $font-title;
+  font-size: clamp(3.3rem, 9vw, 6.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.07em;
+  text-wrap: balance;
+}
+
+.subhead {
+  margin: 0;
+  max-width: 44rem;
+  color: $muted;
+  font-family: $font-body;
+  font-size: clamp(1.08rem, 2vw, 1.32rem);
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.primaryButton,
+.secondaryButton,
+.ghostButton {
+  @include button-base;
+}
+
+.primaryButton {
+  background: $text;
+  color: $surface-strong;
+
+  &:hover {
+    transform: translateY(-1px);
+    background: #1b2740;
+    box-shadow: 0 10px 24px rgba(15, 23, 40, 0.12);
+  }
+}
+
+.secondaryButton {
+  border: 1px solid $line-strong;
+  background: $surface;
+  color: $text;
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: $accent;
+    color: $accent-strong;
+  }
+}
+
+.ghostButton {
+  border: 1px solid $line-strong;
+  background: $surface;
+  color: $text;
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: color.adjust($line-strong, $lightness: -4%);
+    box-shadow: 0 8px 20px rgba(15, 23, 40, 0.06);
+  }
+}
+
+.proofs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.4rem;
+}
+
+.proof {
+  padding: 0.5rem 0.78rem;
+  border: 1px solid $line;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.84);
+  color: $muted;
+  font-family: $font-body;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.visual {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.visualCard {
+  @include card;
+  padding: 1.15rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.visualTitle {
+  margin: 0 0 0.65rem;
+  font-family: $font-body;
+  font-size: 0.95rem;
+  color: $muted;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.visualGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.tile {
+  padding: 1rem;
+  border-radius: $radius-md;
+  background: $surface-muted;
+  border: 1px solid rgba($line, 0.6);
+}
+
+.tileLabel {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: $muted;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tileValue {
+  font-family: $font-body;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.figure {
+  overflow: hidden;
+  border-radius: $radius-lg;
+  max-width: 100%;
+}
+
+.figure img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: contain;
+}
+
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.sectionHeader {
+  display: grid;
+  gap: 0.65rem;
+  max-width: 52rem;
+}
+
+.sectionKicker {
+  @include eyebrow;
+  width: fit-content;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: $font-title;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.sectionBody {
+  margin: 0;
+  color: $muted;
+  font-family: $font-body;
+  font-size: 1.04rem;
+}
+
+.capabilityGrid,
+.formatGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  @include card;
+  padding: 1.35rem;
+}
+
+.cardTitle {
+  margin: 0 0 0.55rem;
+  font-family: $font-title;
+  font-size: 1.04rem;
+  line-height: 1.1;
+}
+
+.cardBody {
+  margin: 0;
+  color: $muted;
+  font-family: $font-body;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  gap: 1rem;
+}
+
+.panel {
+  @include panel;
+  padding: 1.6rem;
+}
+
+.quote {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  font-family: $font-title;
+}
+
+.quoteBody {
+  margin: 1rem 0 0;
+  color: $muted;
+  font-family: $font-body;
+}
+
+.checkList {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.checkList li + li {
+  margin-top: 0.6rem;
+}
+
+.inlineLink {
+  color: $accent-strong;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .split,
+  .capabilityGrid,
+  .formatGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .headline {
+    max-width: 100%;
+  }
+
+  .visual {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding-top: 3.25rem;
+  }
+
+  .hero,
+  .panel,
+  .card,
+  .visualCard {
+    padding: 1.25rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primaryButton,
+  .secondaryButton,
+  .ghostButton {
+    width: 100%;
+  }
+
+  .visualGrid {
+    grid-template-columns: 1fr;
+  }
+
+.proofs {
+    gap: 0.5rem;
+  }
+
+  .proof {
+    font-size: 0.82rem;
+  }
+
+  .figure img {
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: min(calc(100% - 1rem), $max-width);
+  }
+
+  .headline {
+    font-size: clamp(2.7rem, 13vw, 4.1rem);
+  }
+}

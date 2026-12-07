@@ -13,6 +13,9 @@
     "serve": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
   },
   "devDependencies": {
-    "astro": "^5.18.1"
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource/newsreader": "^5.2.10",
+    "astro": "^5.18.1",
+    "sass": "^1.98.0"
   }
 }

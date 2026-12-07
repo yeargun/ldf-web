@@ -1,0 +1,60 @@
+@use './tokens' as *;
+
+:global(*) {
+  box-sizing: border-box;
+}
+
+:global(html) {
+  scroll-behavior: smooth;
+}
+
+:global(body) {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(49, 94, 251, 0.035), transparent 24%),
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.86), transparent 22%),
+    linear-gradient(180deg, $bg 0%, $bg-strong 100%);
+  color: $text;
+  font-family: $font-body;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:global(h1),
+:global(h2),
+:global(h3),
+:global(h4),
+:global(h5),
+:global(h6) {
+  font-family: $font-title;
+  font-weight: 600;
+}
+
+:global(a) {
+  color: inherit;
+}
+
+:global(img) {
+  display: block;
+  max-width: 100%;
+}
+
+:global(button),
+:global(input),
+:global(textarea),
+:global(select) {
+  font: inherit;
+}
+
+:global(::selection) {
+  background: rgba(49, 94, 251, 0.16);
+}
+
+@media (max-width: 720px) {
+  :global(body) {
+    overflow-x: hidden;
+  }
+}
